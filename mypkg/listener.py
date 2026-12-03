@@ -2,14 +2,16 @@ import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Int16
 
-rclpy.init()
-node = Node("listener")
+class Listener(Node):
+    def __init__(self):
+        super().__init__("Listener")
+        self.sub = self.create_subscription(Int16, "countup", self.cb, 10)
+        self.n = 0
 
-
-def cb(msg):                                           #メッセージが届くたびに呼ばれる
-    node.get_logger().info("Listen: %d" % msg.data)    #msgの中身をログとして表示
-
+    def cb(self, msg):
+        self.get_logger().info("Listen: %d" % msg.data)
 
 def main():
-    sub = node.create_subscription(Int16, "countup", cb, 10)  #型、トピック名、コールバック、キュー長
+    rclpy.init()              #変更: ここで初期化
+    node = Listener()           #変更: Talkerのオブジェクトを作成
     rclpy.spin(node)
