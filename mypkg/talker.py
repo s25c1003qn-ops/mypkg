@@ -1,17 +1,22 @@
-import rclpy
-from rclpy.node import Node
-from person_msgs.srv import Query   #変更: 作ったQuery型を使う
+import datetime
+import rclpy                     #ROS 2のクライアントのためのライブラリ
+from rclpy.node import Node      #ノードを実装するためのNodeクラス（クラスは第10回で）
+from person_msgs.srv import GetTime   #通信の型（16ビットの符号付き整数）
 
-rclpy.init()
-node = Node("talker")
+class Talker(Node):                #変更: Nodeクラスを継承したクラスを作成
+    def __init__(self):            #オブジェクトができたときに呼ばれる
+        super().__init__("talker") #Nodeのオブジェクトとしての初期化
+        self.srv = self.create_service(GetTime, "query", self.cb)
 
-def cb(request, response):          #変更: 依頼が来るたびに呼ばれる
-    if request.name == "archer":   #変更: 依頼（request）のnameを見る
-        response.age = 41           #変更: 返事（response）のageに年齢を入れる
-    else:
-        response.age = 255          #変更: 知らない人なら255
-    return response                 #変更: 返事を返す
+    def cb(self, request, response):             #変更: コールバックをメソッドに（classの中に書く）
+            now = datetime.datetime.now()
+            if request.format == "time":
+                response.current_time = now.strftime("%H:%M:%S")
+            else:
+                response.current_time = now.strftime("%Y-%m-%d %H:%M:%S")
+            return response
 
 def main():
-    srv = node.create_service(Query, "query", cb)   #変更: サービスを作成（型、名前、関数）
-    rclpy.spin(node)
+    rclpy.init()              #変更: ここで初期化
+    node = Talker()           #変更: Talkerのオブジェクトを作成
+    rclpy.spin(node)          #あとは__init__が呼ばれてすべてが動き出す

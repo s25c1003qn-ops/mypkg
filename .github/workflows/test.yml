@@ -1,0 +1,16 @@
+name: test
+on: push
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: ros:jazzy           #ROS 2 Jazzyの公式コンテナを使う
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ros2_ws/src/mypkg  #ワークスペースの形でリポジトリを配置
+      - uses: actions/checkout@v4
+        with:
+          repository: s25c1003qn-ops/person_msgs
+          path: ros2_ws/src/person_msgs
+      - name: build and test
+        run: bash -xv ./ros2_ws/src/mypkg/test/test.bash $GITHUB_WORKSPACE
