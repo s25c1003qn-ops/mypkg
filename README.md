@@ -9,6 +9,8 @@ ROS 2のサービス通信を用いて現在時刻を取得・表示するパッ
 * **listener（クライアント）**: `talker` にリクエストを送り、取得した現在時刻を表示します。
 
 ## 必要な環境・依存パッケージ
+* Ubuntu 24.04 LTS
+* python 3.12
 * ROS 2 Jazzy
 * [person_msgs](https://github.com)（独自サービス型 `GetTime.srv` を定義したパッケージ）
 
@@ -42,6 +44,9 @@ ros2 run mypkg talker
   ros2 run mypkg listener time
   ```
 
-## ライセンス
+## 著作権とLICENSE
 * このソフトウェアパッケージは，3条項BSDライセンスの下，再頒布および使用が許可されます．
-* © 2026 s25c1003qn-ops
+- このパッケージのコードは、下記のスライド（CC BY-SA 4.0 by Taro Suzuki）のものを、
+  本人の許可を得て自身の著作としたものです。
+    - https://github.com/tarolab-cit/lectures/tree/main/robosys2026
+* © 2026 Toshiaki Abe
