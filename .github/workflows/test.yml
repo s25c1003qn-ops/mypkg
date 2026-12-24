@@ -10,7 +10,7 @@ jobs:
           path: ros2_ws/src/mypkg  #ワークスペースの形でリポジトリを配置
       - uses: actions/checkout@v4
         with:
-          repository: ab500/person_msgs
+          repository: s25c1003qn-ops/person_msgs
           path: ros2_ws/src/person_msgs
       - name: build and test
         run: bash -xv ./ros2_ws/src/mypkg/test/test.bash $GITHUB_WORKSPACE
