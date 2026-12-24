@@ -16,7 +16,7 @@ setup(
     ],
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='ab500',
+    maintainer='Toshiaki Abe',
     maintainer_email='abujunming594@gmail.com',
     description='Package for practice',
     license='BSD-3-Clause',
